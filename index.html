@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazy Float Pool</title>
+<style>
+  html, body { margin: 0; background: #0d5a66; }
+  section { position: relative; width: 100%; overflow: hidden; }
+  canvas { position: absolute; inset: 0; display: block; cursor: crosshair; touch-action: pan-y; }
+  #msg { color: #fff; font: 16px/1.5 system-ui, sans-serif; padding: 24px; }
+  #msg:empty { display: none; }
+</style>
+</head>
+<body>
+<div id="msg">Filling the pool…</div>
+<div id="root"></div>
+<!-- Your next sections go here, below the pool -->
+
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js"></script>
+<script>
+(async () => {
+  const msg = document.getElementById("msg");
+  try {
+    const res = await fetch("lazy-float-pool.tsx");
+    if (!res.ok) throw new Error("lazy-float-pool.tsx is not next to index.html");
+    const { code } = Babel.transform(await res.text(), {
+      filename: "lazy-float-pool.tsx",
+      presets: ["typescript", ["react", { runtime: "classic" }]],
+      plugins: ["transform-modules-commonjs"],
+    });
+    const module = { exports: {} };
+    new Function("require", "module", "exports", "React", code)(
+      () => React, module, module.exports, React
+    );
+    ReactDOM.createRoot(document.getElementById("root"))
+      .render(React.createElement(module.exports.default, { height: "100svh" }));
+    msg.textContent = "";
+  } catch (e) {
+    msg.textContent = "The pool could not load: " + e.message;
+  }
+})();
+</script>
+</body>
+</html>
