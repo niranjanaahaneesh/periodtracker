@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tracker</title>
 <style>
+@font-face { font-family: "Morva"; src: url("Morva-J80M.ttf"), url("morva.ttf"), url("morva.otf"), local("Morva"); font-display: swap; }
 @font-face { font-family: "Arrus"; src: local("Arrus BT"), url("arrus.ttf"); font-display: swap; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: #0d5a66; color: #fff; font-family: "Arrus", Georgia, serif; }
@@ -14,7 +15,7 @@ canvas { position: absolute; inset: 0; display: block; touch-action: pan-y; }
 #hero, #tracker { position: relative; pointer-events: none; }
 #hero { height: 100vh; height: 100svh; }
 .title { position: absolute; left: max(6vw, env(safe-area-inset-left)); bottom: calc(7vh + env(safe-area-inset-bottom)); text-shadow: 0 2px 12px #0009; }
-h1 { margin: 0 0 12px; font-size: clamp(44px, 13vw, 110px); font-weight: 400; line-height: 1; }
+h1 { font-family: "Morva", "Arrus", Georgia, serif; margin: 0 0 12px; font-size: clamp(44px, 13vw, 110px); font-weight: 400; line-height: 1; }
 h2 { margin-top: 0; font-weight: 400; }
 button, label { font: inherit; color: #fff; cursor: pointer; background: #0d5a66aa; border: 1px solid #fff; border-radius: 0; padding: 10px 18px; min-height: 44px; box-sizing: border-box; display: inline-block; touch-action: manipulation; }
 .title button { pointer-events: auto; font-size: 20px; }
